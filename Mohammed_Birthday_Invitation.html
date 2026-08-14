@@ -1,0 +1,668 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Mohammed's Birthday — You're Invited</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Poppins:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy:#14172c;
+    --navy-2:#1e2242;
+    --gold:#c9a227;
+    --gold-light:#e8cf7c;
+    --cream:#faf5e9;
+    --cream-dim:#efe6d2;
+    --ink:#2a2540;
+    --coral:#e2725b;
+    --green:#4c8a63;
+    --green-bg:#e7f2ea;
+    --coral-bg:#fbeae6;
+    --radius:18px;
+    --shadow: 0 20px 60px rgba(10,10,30,.35);
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    font-family:'Poppins', sans-serif;
+    background:
+      radial-gradient(circle at 15% 10%, rgba(201,162,39,.12), transparent 40%),
+      radial-gradient(circle at 85% 90%, rgba(201,162,39,.10), transparent 45%),
+      var(--navy);
+    color:var(--cream);
+    min-height:100vh;
+    -webkit-font-smoothing:antialiased;
+  }
+  #app{min-height:100vh; display:flex; flex-direction:column;}
+  a{color:inherit;}
+  button{font-family:inherit; cursor:pointer;}
+  .display{font-family:'Playfair Display', serif;}
+  .mono{font-family:'JetBrains Mono', monospace; letter-spacing:.03em;}
+
+  .topbar{
+    display:flex; align-items:center; justify-content:space-between;
+    padding:22px 32px;
+    max-width:1100px; margin:0 auto; width:100%;
+  }
+  .brand{display:flex; align-items:center; gap:12px; text-decoration:none; cursor:pointer; background:none; border:none; color:inherit;}
+  .seal{
+    width:38px; height:38px; border-radius:50%;
+    background: radial-gradient(circle at 32% 28%, var(--gold-light), var(--gold) 60%, #8a6d16 100%);
+    display:flex; align-items:center; justify-content:center;
+    font-family:'Playfair Display', serif; font-weight:700; color:var(--navy);
+    font-size:17px; box-shadow: 0 4px 14px rgba(201,162,39,.35), inset 0 -2px 4px rgba(0,0,0,.2);
+    flex-shrink:0;
+  }
+  .brand-text{font-size:14px; letter-spacing:.14em; text-transform:uppercase; color:var(--cream-dim); font-weight:500;}
+  .link-btn{
+    background:none; border:1px solid rgba(250,245,233,.25); color:var(--cream-dim);
+    padding:9px 18px; border-radius:999px; font-size:13px; letter-spacing:.03em;
+    transition:.2s;
+  }
+  .link-btn:hover{border-color:var(--gold); color:var(--gold-light);}
+
+  main{flex:1; display:flex; flex-direction:column;}
+  .center-wrap{flex:1; display:flex; align-items:center; justify-content:center; padding:20px 20px 60px;}
+
+  .card{
+    width:min(460px, 92vw);
+    background: linear-gradient(180deg, var(--cream), var(--cream-dim));
+    border-radius:var(--radius);
+    padding:48px 38px 40px;
+    color:var(--ink);
+    box-shadow:var(--shadow);
+    position:relative;
+    text-align:center;
+    border:1px solid rgba(201,162,39,.4);
+    animation: rise .7s cubic-bezier(.2,.8,.2,1) both;
+  }
+  @media (prefers-reduced-motion: reduce){ .card, .reveal{animation:none !important;} }
+  @keyframes rise{ from{opacity:0; transform:translateY(24px) scale(.98);} to{opacity:1; transform:translateY(0) scale(1);} }
+  .card::before, .card::after{
+    content:""; position:absolute; left:22px; right:22px; height:1px;
+    background: repeating-linear-gradient(90deg, rgba(42,37,64,.35) 0 6px, transparent 6px 12px);
+  }
+  .card::before{top:14px;} .card::after{bottom:14px;}
+  .seal-lg{
+    width:64px; height:64px; margin:0 auto 18px;
+    border-radius:50%;
+    background: radial-gradient(circle at 32% 28%, var(--gold-light), var(--gold) 55%, #8a6d16 100%);
+    display:flex; align-items:center; justify-content:center;
+    font-family:'Playfair Display', serif; font-weight:700; color:var(--navy); font-size:28px;
+    box-shadow: 0 6px 18px rgba(201,162,39,.4), inset 0 -3px 6px rgba(0,0,0,.22);
+  }
+  .eyebrow{
+    font-size:11px; letter-spacing:.28em; text-transform:uppercase; color:var(--coral);
+    font-weight:600; margin-bottom:10px;
+  }
+  .card h1{
+    font-size:42px; margin:0 0 4px; line-height:1.05; font-weight:700;
+  }
+  .card h2{
+    font-family:'Playfair Display', serif; font-style:italic; font-weight:500;
+    font-size:20px; color:#6b5f3f; margin:0 0 22px;
+  }
+  .party-meta{
+    display:flex; flex-direction:column; gap:6px;
+    font-size:14px; color:#4a4460; margin:0 0 28px;
+  }
+  .party-meta div span{font-weight:600; color:var(--ink);}
+  .cta{
+    display:inline-block; width:100%;
+    background: linear-gradient(180deg, var(--gold-light), var(--gold));
+    color:var(--navy); font-weight:600; font-size:15px; letter-spacing:.02em;
+    border:none; border-radius:12px; padding:15px 20px;
+    box-shadow:0 10px 24px rgba(201,162,39,.35);
+    transition: transform .15s ease, box-shadow .15s ease;
+  }
+  .cta:hover{transform:translateY(-2px); box-shadow:0 14px 30px rgba(201,162,39,.45);}
+  .cta:active{transform:translateY(0);}
+  .cta.ghost{
+    background:none; border:1.5px solid #cbbf9c; color:#6b5f3f; box-shadow:none; margin-top:10px;
+  }
+  .cta.ghost:hover{border-color:var(--coral); color:var(--coral); transform:none;}
+  .fineprint{margin-top:16px; font-size:12px; color:#8b8267;}
+
+  .form-card{
+    width:min(420px, 92vw);
+    background: var(--navy-2);
+    border:1px solid rgba(201,162,39,.25);
+    border-radius:var(--radius);
+    padding:36px 32px;
+    box-shadow:var(--shadow);
+    animation: rise .5s cubic-bezier(.2,.8,.2,1) both;
+  }
+  .form-card h1{font-size:26px; margin:0 0 6px;}
+  .form-card p.sub{margin:0 0 26px; color:var(--cream-dim); font-size:13.5px;}
+  .field{margin-bottom:16px; text-align:left;}
+  .field label{display:block; font-size:12px; letter-spacing:.05em; text-transform:uppercase; color:var(--gold-light); margin-bottom:7px;}
+  .field input, .field textarea{
+    width:100%; padding:12px 14px; border-radius:10px;
+    background: rgba(250,245,233,.06); border:1px solid rgba(250,245,233,.18);
+    color:var(--cream); font-size:14.5px; font-family:inherit;
+  }
+  .field input:focus, .field textarea:focus{outline:2px solid var(--gold); outline-offset:1px; border-color:var(--gold);}
+  .field input::placeholder, .field textarea::placeholder{color:rgba(250,245,233,.35);}
+  .err{color:var(--coral); font-size:12.5px; margin-top:14px; min-height:16px;}
+  .btn-row{display:flex; gap:10px; margin-top:22px;}
+  .btn{
+    flex:1; padding:13px 16px; border-radius:10px; font-size:14px; font-weight:600; border:none;
+    transition:.15s;
+  }
+  .btn.primary{background:linear-gradient(180deg, var(--gold-light), var(--gold)); color:var(--navy); box-shadow:0 8px 20px rgba(201,162,39,.3);}
+  .btn.primary:hover{transform:translateY(-1px);}
+  .btn.secondary{background:rgba(250,245,233,.06); color:var(--cream-dim); border:1px solid rgba(250,245,233,.18);}
+  .btn.secondary:hover{border-color:var(--coral); color:var(--coral);}
+
+  .shell{max-width:980px; margin:0 auto; width:100%; padding:0 24px 60px;}
+  .admin-head{display:flex; align-items:center; justify-content:space-between; margin:20px 0 26px; flex-wrap:wrap; gap:12px;}
+  .admin-head h1{font-size:24px; margin:0;}
+  .tabs{display:flex; gap:8px; margin-bottom:24px; flex-wrap:wrap;}
+  .tab{
+    padding:9px 18px; border-radius:999px; background:none; border:1px solid rgba(250,245,233,.2);
+    color:var(--cream-dim); font-size:13.5px;
+  }
+  .tab.active{background:var(--gold); color:var(--navy); border-color:var(--gold); font-weight:600;}
+  .panel{background:var(--navy-2); border:1px solid rgba(201,162,39,.2); border-radius:var(--radius); padding:26px; }
+  .panel h2{margin:0 0 4px; font-size:18px;}
+  .panel p.hint{margin:0 0 20px; font-size:13px; color:var(--cream-dim);}
+  .empty{text-align:center; padding:40px 10px; color:var(--cream-dim); font-size:14px;}
+
+  .req-item{
+    display:flex; align-items:center; justify-content:space-between; gap:14px;
+    padding:16px 4px; border-bottom:1px solid rgba(250,245,233,.08); flex-wrap:wrap;
+  }
+  .req-item:last-child{border-bottom:none;}
+  .req-name{font-weight:600; font-size:15px;}
+  .req-sub{font-size:12.5px; color:var(--cream-dim); margin-top:2px;}
+  .badge{font-size:11px; padding:4px 10px; border-radius:999px; font-weight:600; letter-spacing:.03em;}
+  .badge.pending{background:rgba(201,162,39,.18); color:var(--gold-light);}
+  .badge.accepted{background:var(--green-bg); color:var(--green);}
+  .badge.declined{background:var(--coral-bg); color:var(--coral);}
+  .req-actions{display:flex; gap:8px;}
+  .mini-btn{padding:8px 14px; border-radius:8px; font-size:12.5px; font-weight:600; border:none;}
+  .mini-btn.accept{background:var(--green); color:#fff;}
+  .mini-btn.decline{background:none; color:var(--coral); border:1px solid var(--coral);}
+
+  .invite-row{
+    display:flex; align-items:center; gap:14px; padding:14px 4px; border-bottom:1px solid rgba(250,245,233,.08); flex-wrap:wrap;
+  }
+  .invite-row:last-child{border-bottom:none;}
+  .invite-num{
+    font-family:'JetBrains Mono', monospace; font-size:13px; font-weight:600;
+    background:rgba(201,162,39,.15); color:var(--gold-light); padding:6px 10px; border-radius:8px; min-width:52px; text-align:center;
+  }
+  .invite-info{flex:1; min-width:160px;}
+  .invite-link{
+    font-family:'JetBrains Mono', monospace; font-size:11.5px; color:var(--cream-dim);
+    background:rgba(0,0,0,.2); padding:6px 10px; border-radius:6px; max-width:260px;
+    overflow:hidden; text-overflow:ellipsis; white-space:nowrap;
+  }
+  .copy-btn, .open-btn{
+    font-size:12px; padding:8px 12px; border-radius:8px; border:1px solid rgba(250,245,233,.2);
+    background:none; color:var(--cream-dim); text-decoration:none;
+  }
+  .copy-btn:hover, .open-btn:hover{border-color:var(--gold); color:var(--gold-light);}
+  .copy-btn.copied{border-color:var(--green); color:var(--green);}
+
+  .toast{
+    position:fixed; bottom:24px; left:50%; transform:translateX(-50%);
+    background:var(--gold); color:var(--navy); font-weight:600; font-size:13.5px;
+    padding:12px 22px; border-radius:999px; box-shadow:var(--shadow);
+    opacity:0; pointer-events:none; transition:opacity .25s ease, transform .25s ease;
+    z-index:50;
+  }
+  .toast.show{opacity:1; transform:translateX(-50%) translateY(-6px);}
+
+  .loading{display:flex; align-items:center; justify-content:center; padding:60px 20px; color:var(--cream-dim); font-size:14px;}
+  .spinner{
+    width:18px; height:18px; border:2px solid rgba(250,245,233,.2); border-top-color:var(--gold);
+    border-radius:50%; animation:spin .8s linear infinite; margin-right:10px;
+  }
+  @keyframes spin{to{transform:rotate(360deg);}}
+
+  .footer-note{
+    text-align:center; font-size:12px; color:rgba(250,245,233,.4); padding:18px 20px 30px;
+  }
+
+  .ticket-badge{
+    position:absolute; top:-12px; right:20px;
+    background:var(--navy); color:var(--gold-light); font-family:'JetBrains Mono', monospace;
+    font-size:12px; font-weight:600; padding:6px 14px; border-radius:999px;
+    border:1px solid var(--gold); box-shadow:0 4px 10px rgba(0,0,0,.3);
+  }
+  .guest-line{font-size:13.5px; color:#6b5f3f; margin-bottom:22px;}
+  .thanks-line{
+    margin-top:24px; padding-top:20px; border-top:1px dashed rgba(42,37,64,.3);
+    font-family:'Playfair Display', serif; font-style:italic; color:#6b5f3f; font-size:15px;
+  }
+
+  @media (max-width:480px){
+    .card{padding:40px 24px 32px;}
+    .card h1{font-size:34px;}
+    .topbar{padding:18px 18px;}
+  }
+</style>
+</head>
+<body>
+<div id="app"></div>
+<div class="toast" id="toast"></div>
+
+<script>
+(function(){
+  "use strict";
+
+  const ADMIN_PASSWORD = "mohammed2026"; // change this before real use
+
+  // ---- simple storage (uses localStorage since this is a standalone file) ----
+  const store = {
+    get(key, fallback){
+      try{ const v = localStorage.getItem('mbday_'+key); return v ? JSON.parse(v) : fallback; }
+      catch(e){ return fallback; }
+    },
+    set(key, val){
+      try{ localStorage.setItem('mbday_'+key, JSON.stringify(val)); }
+      catch(e){ console.error(e); }
+    }
+  };
+
+  let state = {
+    applications: store.get('applications', []),
+    invitations: store.get('invitations', []),
+    settings: store.get('settings', { title:"Mohammed's Birthday Party", date:"", time:"", location:"", message:"We can't wait to celebrate with you — thank you!" }),
+    adminLoggedIn: false,
+    submitting:false,
+  };
+
+  const app = document.getElementById('app');
+  const toastEl = document.getElementById('toast');
+  function showToast(msg){
+    toastEl.textContent = msg;
+    toastEl.classList.add('show');
+    setTimeout(()=>toastEl.classList.remove('show'), 2200);
+  }
+
+  function esc(s){
+    return String(s==null?'':s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  }
+
+  function saveApplications(){ store.set('applications', state.applications); }
+  function saveInvitations(){ store.set('invitations', state.invitations); }
+  function saveSettings(){ store.set('settings', state.settings); }
+
+  window.addEventListener('hashchange', render);
+  function go(hash){ location.hash = hash; }
+  function currentRoute(){ const h = location.hash.replace('#',''); return h || 'home'; }
+
+  function render(){
+    const route = currentRoute();
+    if(route === 'home') return renderHome();
+    if(route === 'apply') return renderApply();
+    if(route === 'applied') return renderApplied();
+    if(route === 'admin') return state.adminLoggedIn ? renderAdminPanel() : renderAdminLogin();
+    if(route.startsWith('invite-')) return renderInviteView(route.replace('invite-',''));
+    return renderHome();
+  }
+
+  function topbar(showAdmin){
+    return `
+      <div class="topbar">
+        <button class="brand" onclick="__go('home')">
+          <span class="seal">M</span>
+          <span class="brand-text">${esc(state.settings.title || "Mohammed's Birthday")}</span>
+        </button>
+        ${ showAdmin===false ? '' : `<button class="link-btn" onclick="__go('admin')">${state.adminLoggedIn ? 'Admin panel' : 'Admin'}</button>` }
+      </div>`;
+  }
+
+  function renderHome(){
+    const s = state.settings;
+    const metaLines = [];
+    if(s.date) metaLines.push(`<div>Date &nbsp;<span>${esc(s.date)}</span></div>`);
+    if(s.time) metaLines.push(`<div>Time &nbsp;<span>${esc(s.time)}</span></div>`);
+    if(s.location) metaLines.push(`<div>Where &nbsp;<span>${esc(s.location)}</span></div>`);
+
+    app.innerHTML = `
+      ${topbar()}
+      <main><div class="center-wrap">
+        <div class="card">
+          <div class="seal-lg">M</div>
+          <div class="eyebrow">A private celebration</div>
+          <h1 class="display">You're Invited</h1>
+          <h2>${esc(s.title || "Mohammed's Birthday Party")}</h2>
+          ${ metaLines.length ? `<div class="party-meta">${metaLines.join('')}</div>` : `<div class="party-meta"><div>Details to be announced soon</div></div>` }
+          <button class="cta" onclick="__go('apply')">Apply for Invitation</button>
+          <div class="fineprint">Requests are reviewed before an invitation is issued.</div>
+        </div>
+      </div></main>
+      <div class="footer-note">Have an invitation link already? Open it directly from your message.</div>
+    `;
+  }
+
+  function renderApply(){
+    app.innerHTML = `
+      ${topbar()}
+      <main><div class="center-wrap">
+        <div class="form-card">
+          <h1 class="display">Request Your Invitation</h1>
+          <p class="sub">Tell us who you are and we'll send your invitation once it's approved.</p>
+          <div class="field">
+            <label for="fFirst">First name</label>
+            <input id="fFirst" type="text" placeholder="e.g. Sara" autocomplete="given-name" />
+          </div>
+          <div class="field">
+            <label for="fLast">Last name</label>
+            <input id="fLast" type="text" placeholder="e.g. Ahmed" autocomplete="family-name" />
+          </div>
+          <div class="field">
+            <label for="fPhone">Phone number</label>
+            <input id="fPhone" type="tel" placeholder="e.g. 01012345678" autocomplete="tel" />
+          </div>
+          <div class="err" id="formErr"></div>
+          <div class="btn-row">
+            <button class="btn secondary" onclick="__go('home')">Cancel</button>
+            <button class="btn primary" id="applyBtn" onclick="__submitApply()">Apply</button>
+          </div>
+        </div>
+      </div></main>
+    `;
+  }
+
+  window.__submitApply = function(){
+    const first = document.getElementById('fFirst').value.trim();
+    const last = document.getElementById('fLast').value.trim();
+    const phone = document.getElementById('fPhone').value.trim();
+    const errEl = document.getElementById('formErr');
+    if(!first || !last || !phone){
+      errEl.textContent = 'Please fill in first name, last name, and phone number.';
+      return;
+    }
+    const record = {
+      id: 'app_' + Date.now() + '_' + Math.random().toString(36).slice(2,7),
+      firstName: first, lastName: last, phone,
+      status: 'pending',
+      createdAt: new Date().toISOString(),
+    };
+    state.applications.push(record);
+    saveApplications();
+    go('applied');
+  };
+
+  function renderApplied(){
+    const last = state.applications[state.applications.length-1];
+    app.innerHTML = `
+      ${topbar()}
+      <main><div class="center-wrap">
+        <div class="card">
+          <div class="seal-lg">✓</div>
+          <div class="eyebrow">Request sent</div>
+          <h1 class="display" style="font-size:30px;">Thank you${last ? ', '+esc(last.firstName) : ''}!</h1>
+          <p style="color:#4a4460; font-size:14.5px; margin:0 0 26px;">Your request has been sent for review. You'll receive your invitation once it's approved.</p>
+          <button class="cta ghost" onclick="__go('home')">Back to Home</button>
+        </div>
+      </div></main>
+    `;
+  }
+
+  function renderAdminLogin(){
+    app.innerHTML = `
+      ${topbar(false)}
+      <main><div class="center-wrap">
+        <div class="form-card">
+          <h1 class="display">Admin Login</h1>
+          <p class="sub">Sign in to manage requests and invitations.</p>
+          <div class="field">
+            <label for="pw">Password</label>
+            <input id="pw" type="password" placeholder="Enter admin password" />
+          </div>
+          <div class="err" id="loginErr"></div>
+          <div class="btn-row">
+            <button class="btn secondary" onclick="__go('home')">Cancel</button>
+            <button class="btn primary" onclick="__submitLogin()">Log In</button>
+          </div>
+        </div>
+      </div></main>
+    `;
+    setTimeout(()=>{
+      const pw = document.getElementById('pw');
+      if(pw) pw.addEventListener('keydown', e=>{ if(e.key==='Enter') window.__submitLogin(); });
+    },0);
+  }
+
+  window.__submitLogin = function(){
+    const pw = document.getElementById('pw').value;
+    if(pw === ADMIN_PASSWORD){
+      state.adminLoggedIn = true;
+      render();
+    }else{
+      document.getElementById('loginErr').textContent = 'Incorrect password.';
+    }
+  };
+
+  window.__logout = function(){
+    state.adminLoggedIn = false;
+    go('home');
+  };
+
+  let adminTab = 'requests';
+  window.__setTab = function(t){ adminTab = t; render(); };
+
+  function renderAdminPanel(){
+    const pending = state.applications.filter(a=>a.status==='pending').sort((a,b)=> new Date(b.createdAt)-new Date(a.createdAt));
+    const decided = state.applications.filter(a=>a.status!=='pending').sort((a,b)=> new Date(b.createdAt)-new Date(a.createdAt));
+
+    app.innerHTML = `
+      ${topbar(false)}
+      <div class="shell">
+        <div class="admin-head">
+          <h1 class="display">Admin Panel</h1>
+          <button class="link-btn" onclick="__logout()">Log out</button>
+        </div>
+        <div class="tabs">
+          <button class="tab ${adminTab==='requests'?'active':''}" onclick="__setTab('requests')">Requests ${pending.length?`(${pending.length})`:''}</button>
+          <button class="tab ${adminTab==='invitations'?'active':''}" onclick="__setTab('invitations')">Invitations</button>
+          <button class="tab ${adminTab==='settings'?'active':''}" onclick="__setTab('settings')">Event Details</button>
+        </div>
+        <div id="tabBody"></div>
+      </div>
+    `;
+    const body = document.getElementById('tabBody');
+    if(adminTab==='requests') body.innerHTML = requestsTab(pending, decided);
+    else if(adminTab==='invitations') body.innerHTML = invitationsTab();
+    else body.innerHTML = settingsTab();
+  }
+
+  function requestsTab(pending, decided){
+    const renderItem = (a, showActions) => `
+      <div class="req-item">
+        <div>
+          <div class="req-name">${esc(a.firstName)} ${esc(a.lastName)}</div>
+          <div class="req-sub">${esc(a.phone)} · ${new Date(a.createdAt).toLocaleString()}</div>
+        </div>
+        ${ showActions
+          ? `<div class="req-actions">
+               <button class="mini-btn accept" onclick="__decide('${a.id}','accepted')">Accept</button>
+               <button class="mini-btn decline" onclick="__decide('${a.id}','declined')">Decline</button>
+             </div>`
+          : `<span class="badge ${a.status}">${a.status}</span>`
+        }
+      </div>`;
+
+    return `
+      <div class="panel" style="margin-bottom:20px;">
+        <h2>Pending Requests</h2>
+        <p class="hint">Accept a request to automatically issue a numbered invitation.</p>
+        ${ pending.length ? pending.map(a=>renderItem(a,true)).join('') : `<div class="empty">No pending requests right now.</div>` }
+      </div>
+      <div class="panel">
+        <h2>Past Requests</h2>
+        <p class="hint">Accepted and declined history.</p>
+        ${ decided.length ? decided.map(a=>renderItem(a,false)).join('') : `<div class="empty">Nothing here yet.</div>` }
+      </div>
+    `;
+  }
+
+  window.__decide = function(id, status){
+    const a = state.applications.find(x=>x.id===id);
+    if(!a) return;
+    a.status = status;
+    saveApplications();
+
+    if(status==='accepted'){
+      const nextNum = state.invitations.length ? Math.max(...state.invitations.map(i=>i.number)) + 1 : 1;
+      state.invitations.push({
+        number: nextNum,
+        firstName: a.firstName, lastName: a.lastName, phone: a.phone,
+        createdAt: new Date().toISOString(),
+      });
+      saveInvitations();
+      showToast(`Invitation #${nextNum} created for ${a.firstName}`);
+    }else{
+      showToast(`Request declined.`);
+    }
+    render();
+  };
+
+  function invitationsTab(){
+    const list = [...state.invitations].sort((a,b)=>b.number-a.number);
+    return `
+      <div class="panel" style="margin-bottom:20px;">
+        <h2>Create Invitation</h2>
+        <p class="hint">Issue a numbered invitation directly, without a request.</p>
+        <div class="field"><label for="iFirst">First name</label><input id="iFirst" type="text" placeholder="e.g. Sara" /></div>
+        <div class="field"><label for="iLast">Last name</label><input id="iLast" type="text" placeholder="e.g. Ahmed" /></div>
+        <div class="field"><label for="iPhone">Phone number</label><input id="iPhone" type="tel" placeholder="e.g. 01012345678" /></div>
+        <div class="err" id="createErr"></div>
+        <button class="btn primary" style="width:100%;" onclick="__createInvite()">Create Invitation</button>
+      </div>
+      <div class="panel">
+        <h2>All Invitations</h2>
+        <p class="hint">${list.length} issued so far.</p>
+        ${ list.length ? list.map(inviteRow).join('') : `<div class="empty">No invitations yet.</div>` }
+      </div>
+    `;
+  }
+
+  function inviteLink(number){
+    return location.origin + location.pathname + '#invite-' + number;
+  }
+
+  function inviteRow(inv){
+    const link = inviteLink(inv.number);
+    return `
+      <div class="invite-row">
+        <div class="invite-num">#${inv.number}</div>
+        <div class="invite-info">
+          <div class="req-name">${esc(inv.firstName)} ${esc(inv.lastName)}</div>
+          <div class="req-sub">${esc(inv.phone || '')}</div>
+        </div>
+        <div class="invite-link">${esc(link)}</div>
+        <button class="copy-btn" onclick="__copyLink('${link}', this)">Copy link</button>
+        <a class="open-btn" href="${link}" target="_blank" rel="noopener">Open</a>
+      </div>
+    `;
+  }
+
+  window.__createInvite = function(){
+    const first = document.getElementById('iFirst').value.trim();
+    const last = document.getElementById('iLast').value.trim();
+    const phone = document.getElementById('iPhone').value.trim();
+    const err = document.getElementById('createErr');
+    if(!first || !last){
+      err.textContent = 'Please enter at least a first and last name.';
+      return;
+    }
+    const nextNum = state.invitations.length ? Math.max(...state.invitations.map(i=>i.number)) + 1 : 1;
+    state.invitations.push({ number: nextNum, firstName:first, lastName:last, phone, createdAt: new Date().toISOString() });
+    saveInvitations();
+    showToast(`Invitation #${nextNum} created`);
+    render();
+  };
+
+  window.__copyLink = function(link, btn){
+    const done = ()=>{ btn.textContent='Copied ✓'; btn.classList.add('copied'); setTimeout(()=>{btn.textContent='Copy link'; btn.classList.remove('copied');}, 1600); };
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(link).then(done).catch(()=>{ prompt('Copy this link:', link); });
+    }else{
+      prompt('Copy this link:', link);
+    }
+  };
+
+  function settingsTab(){
+    const s = state.settings;
+    return `
+      <div class="panel">
+        <h2>Event Details</h2>
+        <p class="hint">Shown on the home page and on every invitation.</p>
+        <div class="field"><label for="sTitle">Party title</label><input id="sTitle" type="text" value="${esc(s.title)}" /></div>
+        <div class="field"><label for="sDate">Date</label><input id="sDate" type="text" placeholder="e.g. Saturday, 20 September 2026" value="${esc(s.date)}" /></div>
+        <div class="field"><label for="sTime">Time</label><input id="sTime" type="text" placeholder="e.g. 6:00 PM" value="${esc(s.time)}" /></div>
+        <div class="field"><label for="sLocation">Location</label><input id="sLocation" type="text" placeholder="e.g. Nile Garden Hall, Cairo" value="${esc(s.location)}" /></div>
+        <div class="field"><label for="sMessage">Closing message</label><textarea id="sMessage" rows="3">${esc(s.message)}</textarea></div>
+        <button class="btn primary" style="width:100%;" onclick="__saveSettings()">Save Details</button>
+      </div>
+    `;
+  }
+
+  window.__saveSettings = function(){
+    state.settings = {
+      title: document.getElementById('sTitle').value.trim() || "Mohammed's Birthday Party",
+      date: document.getElementById('sDate').value.trim(),
+      time: document.getElementById('sTime').value.trim(),
+      location: document.getElementById('sLocation').value.trim(),
+      message: document.getElementById('sMessage').value.trim(),
+    };
+    saveSettings();
+    showToast('Event details saved');
+    render();
+  };
+
+  function renderInviteView(numStr){
+    const num = parseInt(numStr, 10);
+    const inv = state.invitations.find(i=>i.number===num);
+    const s = state.settings;
+
+    if(!inv){
+      app.innerHTML = `
+        ${topbar()}
+        <main><div class="center-wrap">
+          <div class="card">
+            <div class="seal-lg">?</div>
+            <div class="eyebrow">Not found</div>
+            <h1 class="display" style="font-size:28px;">Invitation not found</h1>
+            <p style="color:#4a4460; font-size:14px; margin:0 0 24px;">This invitation link doesn't match any invitation on file.</p>
+            <button class="cta ghost" onclick="__go('home')">Back to Home</button>
+          </div>
+        </div></main>
+      `;
+      return;
+    }
+
+    const metaLines = [];
+    if(s.date) metaLines.push(`<div>Date &nbsp;<span>${esc(s.date)}</span></div>`);
+    if(s.time) metaLines.push(`<div>Time &nbsp;<span>${esc(s.time)}</span></div>`);
+    if(s.location) metaLines.push(`<div>Where &nbsp;<span>${esc(s.location)}</span></div>`);
+
+    app.innerHTML = `
+      ${topbar()}
+      <main><div class="center-wrap">
+        <div class="card" style="position:relative;">
+          <div class="ticket-badge">No. ${String(inv.number).padStart(3,'0')}</div>
+          <div class="seal-lg">M</div>
+          <div class="eyebrow">You're invited</div>
+          <h1 class="display">${esc(s.title || "Mohammed's Birthday Party")}</h1>
+          <div class="guest-line">Dear ${esc(inv.firstName)} ${esc(inv.lastName)}</div>
+          ${ metaLines.length ? `<div class="party-meta">${metaLines.join('')}</div>` : `<div class="party-meta"><div>Details to be announced soon</div></div>` }
+          <div class="thanks-line">${esc(s.message || "We can't wait to celebrate with you — thank you!")}</div>
+        </div>
+      </div></main>
+    `;
+  }
+
+  window.__go = go;
+  render();
+})();
+</script>
+</body>
+</html>
